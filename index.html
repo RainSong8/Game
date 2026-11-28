@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SER y ESTAR — ¡Descubre el secreto!</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .game {
+    width: 100%;
+    max-width: 900px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(90deg, #e63946, #f1c40f);
+    color: #fff;
+    padding: 20px 30px;
+    text-align: center;
+  }
+  .header h1 { font-size: 1.8em; }
+  .header p { font-size: 1em; opacity: 0.95; margin-top: 4px; }
+
+  .slides { position: relative; padding: 30px; min-height: 520px; }
+  .slide { display: none; animation: fadeIn 0.4s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide h2 {
+    color: #e63946;
+    margin-bottom: 18px;
+    font-size: 1.4em;
+  }
+  .story {
+    background: #fff8e7;
+    border-left: 6px solid #f1c40f;
+    padding: 18px 22px;
+    border-radius: 10px;
+    font-size: 1.08em;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .story b {
+    background: #ffe066;
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: #c0392b;
+  }
+
+  .counter {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .counter .box {
+    background: #f4f4f8;
+    border-radius: 12px;
+    padding: 14px 22px;
+    text-align: center;
+    min-width: 180px;
+  }
+  .counter .box.ser { border: 2px solid #2a9d8f; }
+  .counter .box.estar { border: 2px solid #e76f51; }
+  .counter label { display: block; font-weight: bold; margin-bottom: 8px; }
+  .counter input {
+    width: 80px;
+    padding: 8px;
+    font-size: 1.2em;
+    text-align: center;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 10px;
+  }
+  .col {
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .col.ser { background: #d8f3dc; border: 3px solid #2a9d8f; }
+  .col.estar { background: #ffd6ba; border: 3px solid #e76f51; }
+  .col h3 { margin-bottom: 12px; font-size: 1.3em; }
+  .col.ser h3 { color: #2a9d8f; }
+  .col.estar h3 { color: #e76f51; }
+  .col ul { list-style: none; }
+  .col li {
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+    line-height: 1.5;
+  }
+  .col li:last-child { border-bottom: none; }
+  .col li b {
+    background: #fff;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .col.ser li b { color: #2a9d8f; }
+  .col.estar li b { color: #e76f51; }
+
+  .exercise { display: flex; flex-direction: column; gap: 10px; }
+  .ex-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 10px 14px;
+    border-radius: 10px;
+    flex-wrap: wrap;
+  }
+  .ex-row input {
+    width: 110px;
+    padding: 6px 10px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+  }
+  .ex-row .answer {
+    font-weight: bold;
+    color: #555;
+    margin-left: auto;
+  }
+  .ex-row.correct { background: #d8f3dc; }
+  .ex-row.correct input { border-color: #2a9d8f; }
+  .ex-row.wrong { background: #ffd6ba; }
+  .ex-row.wrong input { border-color: #e76f51; }
+
+  .dnd-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 10px;
+  }
+  .drop-zone {
+    border-radius: 14px;
+    padding: 18px;
+    min-height: 260px;
+  }
+  .drop-zone.ser { background: #d8f3dc; border: 3px dashed #2a9d8f; }
+  .drop-zone.estar { background: #ffd6ba; border: 3px dashed #e76f51; }
+  .drop-zone h3 { margin-bottom: 12px; text-align: center; }
+  .drop-zone.ser h3 { color: #2a9d8f; }
+  .drop-zone.estar h3 { color: #e76f51; }
+  .drop-zone .items { display: flex; flex-direction: column; gap: 8px; min-height: 180px; }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+    padding: 16px;
+    background: #f4f4f8;
+    border-radius: 12px;
+  }
+  .word {
+    background: #fff;
+    border: 2px solid #6c5ce7;
+    color: #6c5ce7;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: grab;
+    font-weight: bold;
+    user-select: none;
+    transition: transform 0.15s;
+  }
+  .word:hover { transform: scale(1.05); }
+  .word.dragging { opacity: 0.4; }
+  .word.placed { background: #6c5ce7; color: #fff; }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 30px;
+    background: #f4f4f8;
+    border-top: 1px solid #eee;
+  }
+  .btn {
+    background: #e63946;
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn:hover:not(:disabled) { background: #c0392b; transform: translateY(-2px); }
+  .btn:disabled { background: #ccc; cursor: not-allowed; }
+  .btn.next { background: #2a9d8f; }
+  .btn.next:hover { background: #1e7a6f; }
+  .btn.check { background: #6c5ce7; }
+  .btn.check:hover { background: #5546c4; }
+  .btn.big {
+    padding: 16px 40px;
+    font-size: 1.3em;
+    border-radius: 30px;
+  }
+
+  .dots { display: flex; gap: 8px; }
+  .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #ccc;
+    transition: all 0.2s;
+  }
+  .dot.active { background: #e63946; transform: scale(1.2); }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-align: center;
+    display: none;
+  }
+  .feedback.ok { background: #d8f3dc; color: #1e7a6f; display: block; }
+  .feedback.err { background: #ffd6ba; color: #c0392b; display: block; }
+
+  /* Start screen */
+  .start-screen {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .start-screen .emoji {
+    font-size: 4em;
+    margin-bottom: 10px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .start-screen h2 {
+    font-size: 2em;
+    margin-bottom: 14px;
+    color: #e63946;
+  }
+  .start-screen p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+  .start-screen .features {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .start-screen .feature {
+    background: #f4f4f8;
+    padding: 14px 20px;
+    border-radius: 12px;
+    min-width: 140px;
+  }
+  .start-screen .feature .num {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #e63946;
+  }
+  .start-screen .feature .label {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  /* Final screen */
+  .final-screen {
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-screen .trophy {
+    font-size: 5em;
+    margin-bottom: 10px;
+    animation: spin 3s ease-in-out infinite;
+  }
+  @keyframes spin {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.1); }
+  }
+  .final-screen h2 {
+    font-size: 2.2em;
+    color: #e63946;
+    margin-bottom: 14px;
+  }
+  .final-screen .message {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .final-screen .rule-card {
+    background: linear-gradient(135deg, #d8f3dc, #ffd6ba);
+    padding: 20px;
+    border-radius: 16px;
+    margin: 20px auto;
+    max-width: 500px;
+    text-align: left;
+  }
+  .final-screen .rule-card h3 {
+    text-align: center;
+    margin-bottom: 12px;
+    color: #333;
+  }
+  .final-screen .rule-card .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.15);
+    gap: 10px;
+  }
+  .final-screen .rule-card .row:last-child { border-bottom: none; }
+  .final-screen .rule-card .row span:first-child { font-weight: bold; }
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall 3s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(600px) rotate(360deg); opacity: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .columns, .dnd-area { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.4em; }
+    .start-screen h2, .final-screen h2 { font-size: 1.6em; }
+  }
+</style>
+</head>
+<body>
+<div class="game">
+  <div class="header">
+    <h1>🇪🇸 SER y ESTAR — ¡Descubre el secreto!</h1>
+    <p>Una aventura con Carlos</p>
+  </div>
+
+  <div class="slides">
+
+    <!-- SLIDE 0: Start screen -->
+    <div class="slide active" data-slide="0">
+      <div class="start-screen">
+        <div class="emoji">🇪🇸✨</div>
+        <h2>¡Hola, amigos!</h2>
+        <p>
+          Hoy vamos a descubrir un gran secreto del español:<br>
+          <b>¿Cuándo usar SER y cuándo usar ESTAR?</b><br>
+          Acompaña a Carlos en esta aventura y conviértete en experto.
+        </p>
+        <div class="features">
+          <div class="feature">
+            <div class="num">📖</div>
+            <div class="label">Lee la historia</div>
+          </div>
+          <div class="feature">
+            <div class="num">🔍</div>
+            <div class="label">Observa las reglas</div>
+          </div>
+          <div class="feature">
+            <div class="num">✏️</div>
+            <div class="label">Practica</div>
+          </div>
+          <div class="feature">
+            <div class="num">🏆</div>
+            <div class="label">¡Gana!</div>
+          </div>
+        </div>
+        <button class="btn big next" onclick="changeSlide(1)">▶ ¡Empezar!</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 1: Texto -->
+    <div class="slide" data-slide="1">
+      <h2>📖 1. Lee el texto con atención</h2>
+      <div class="story">
+        Carlos <b>es</b> alto y también <b>es</b> simpático. Carlos <b>es</b> estudiante. Carlos <b>es</b> de Madrid.<br><br>
+        Carlos y sus amigos <b>están</b> en la universidad. Él no <b>está</b> contento, y sus amigos <b>están</b> tristes porque tienen un examen. Carlos <b>está</b> cansado porque ha estudiado mucho. Yo también <b>soy</b> amiga de Carlos, pero hoy no tengo examen: <b>estoy</b> en casa.
+      </div>
+      <p style="text-align:center; margin-bottom:10px;">¿Cuántas veces aparece cada verbo? ¡Cuenta y escribe!</p>
+      <div class="counter">
+        <div class="box ser">
+          <label>SER 🔵</label>
+          <input type="number" id="count-ser" min="0" max="20" placeholder="?">
+        </div>
+        <div class="box estar">
+          <label>ESTAR 🟠</label>
+          <input type="number" id="count-estar" min="0" max="20" placeholder="?">
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="btn check" onclick="checkCount()">Comprobar ✓</button>
+      </div>
+      <div id="fb1" class="feedback"></div>
+    </div>
+
+    <!-- SLIDE 2: Columnas -->
+    <div class="slide" data-slide="2">
+      <h2>📋 2. Dos columnas: SER y ESTAR</h2>
+      <p style="margin-bottom:14px;">Observa las frases. Las formas de los verbos están <b>resaltadas</b>.</p>
+      <div class="columns">
+        <div class="col ser">
+          <h3>SER 🔵</h3>
+          <ul>
+            <li>Carlos <b>es</b> alto.</li>
+            <li>Carlos <b>es</b> simpático.</li>
+            <li>Carlos <b>es</b> estudiante.</li>
+            <li>Carlos <b>es</b> de Madrid.</li>
+            <li>Yo <b>soy</b> amiga de Carlos.</li>
+          </ul>
+        </div>
+        <div class="col estar">
+          <h3>ESTAR 🟠</h3>
+          <ul>
+            <li>Carlos y sus amigos <b>están</b> en la universidad.</li>
+            <li>Carlos no <b>está</b> contento.</li>
+            <li>Sus amigos <b>están</b> tristes.</li>
+            <li>Carlos <b>está</b> cansado.</li>
+            <li>Yo <b>estoy</b> en casa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Ejercicio -->
+    <div class="slide" data-slide="3">
+      <h2>✏️ 3. Rellena los huecos</h2>
+      <p style="margin-bottom:14px;">Escribe la forma correcta de <b>SER</b> o <b>ESTAR</b>.</p>
+      <div class="exercise" id="exercise">
+        <div class="ex-row" data-answer="eres">
+          <span>Tú</span>
+          <input type="text" placeholder="___">
+          <span>muy simpático.</span>
+          <span class="answer"></span>
+        </div>
+        <div class="ex-row" data-answer="es">
+          <span>Marcus</span>
+          <input type="text" placeholder="___">
+          <span>médico.</span>
+          <span class="answer"></span>
+        </div>
+        <div class="ex-row" data-answer="estamos">
+          <span>Nosotros</span>
+          <input type="text" placeholder="___">
+          <span>en clase ahora.</span>
+          <span class="answer"></span>
+        </div>
+        <div class="ex-row" data-answer="está">
+          <span>María</span>
+          <input type="text" placeholder="___">
+          <span>en el hospital ahora.</span>
+          <span class="answer"></span>
+        </div>
+        <div class="ex-row" data-answer="está">
+          <span>El café</span>
+          <input type="text" placeholder="___">
+          <span>caliente.</span>
+          <span class="answer"></span>
+        </div>
+        <div class="ex-row" data-answer="somos">
+          <span>Nosotros</span>
+          <input type="text" placeholder="___">
+          <span>estudiantes.</span>
+          <span class="answer"></span>
+        </div>
+        <div class="ex-row" data-answer="estás">
+          <span>¿Tú</span>
+          <input type="text" placeholder="___">
+          <span>cansado hoy?</span>
+          <span class="answer"></span>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:16px;">
+        <button class="btn check" onclick="checkExercise()">Comprobar ✓</button>
+      </div>
+      <div id="fb3" class="feedback"></div>
+    </div>
+
+    <!-- SLIDE 4: Drag and Drop -->
+    <div class="slide" data-slide="4">
+      <h2>🧩 4. ¡Ordena la regla!</h2>
+      <p style="margin-bottom:10px;">Arrastra cada categoría a la columna correcta.</p>
+
+      <div class="word-bank" id="bank">
+        <div class="word" draggable="true" data-target="ser">Origen</div>
+        <div class="word" draggable="true" data-target="estar">Ubicación</div>
+        <div class="word" draggable="true" data-target="ser">Profesión</div>
+        <div class="word" draggable="true" data-target="estar">Estado de ánimo</div>
+        <div class="word" draggable="true" data-target="estar">Condiciones temporales</div>
+        <div class="word" draggable="true" data-target="ser">Características permanentes</div>
+      </div>
+
+      <div class="dnd-area">
+        <div class="drop-zone ser" data-zone="ser">
+          <h3>SER 🔵</h3>
+          <div class="items"></div>
+        </div>
+        <div class="drop-zone estar" data-zone="estar">
+          <h3>ESTAR 🟠</h3>
+          <div class="items"></div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:16px;">
+        <button class="btn check" onclick="checkDnD()">Comprobar ✓</button>
+      </div>
+      <div id="fb4" class="feedback"></div>
+    </div>
+
+    <!-- SLIDE 5: Final screen -->
+    <div class="slide" data-slide="5">
+      <div class="final-screen" id="finalScreen">
+        <div class="trophy">🏆</div>
+        <h2>¡Felicidades! 🎉</h2>
+        <p class="message">
+          ¡Lo has hecho genial! 🌟<br>
+          Ahora <b>ya conoces la diferencia</b> entre <b style="color:#2a9d8f">SER</b> y <b style="color:#e76f51">ESTAR</b>.<br>
+          Eres un verdadero experto del español.
+        </p>
+        <div class="rule-card">
+          <h3>📌 Recuerda siempre</h3>
+          <div class="row">
+            <span style="color:#2a9d8f">SER 🔵</span>
+            <span>origen, profesión, características permanentes</span>
+          </div>
+          <div class="row">
+            <span style="color:#e76f51">ESTAR 🟠</span>
+            <span>ubicación, estado de ánimo, condiciones temporales</span>
+          </div>
+        </div>
+        <button class="btn big" onclick="restartGame()" style="margin-top:10px;">🔄 Volver al inicio</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="nav" id="navBar">
+    <button class="btn" id="prev" onclick="changeSlide(-1)">← Atrás</button>
+    <div class="dots">
+      <div class="dot active" data-dot="0"></div>
+      <div class="dot" data-dot="1"></div>
+      <div class="dot" data-dot="2"></div>
+      <div class="dot" data-dot="3"></div>
+      <div class="dot" data-dot="4"></div>
+      <div class="dot" data-dot="5"></div>
+    </div>
+    <button class="btn next" id="next" onclick="changeSlide(1)">Siguiente →</button>
+  </div>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const totalSlides = 6;
+
+  function changeSlide(dir) {
+    const next = currentSlide + dir;
+    if (next < 0 || next >= totalSlides) return;
+    goToSlide(next);
+  }
+
+  function goToSlide(n) {
+    document.querySelector('.slide.active').classList.remove('active');
+    currentSlide = n;
+    document.querySelector(`.slide[data-slide="${currentSlide}"]`).classList.add('active');
+    updateDots();
+    updateNav();
+    if (currentSlide === totalSlides - 1) launchConfetti();
+  }
+
+  function updateDots() {
+    document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+    const dot = document.querySelector(`.dot[data-dot="${currentSlide}"]`);
+    if (dot) dot.classList.add('active');
+  }
+
+  function updateNav() {
+    const nav = document.getElementById('navBar');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    // На стартовом и финальном экранах навигация скрыта
+    if (currentSlide === 0 || currentSlide === totalSlides - 1) {
+      nav.style.display = 'none';
+    } else {
+      nav.style.display = 'flex';
+      prev.disabled = currentSlide === 1;
+      // Кнопка "Siguiente" всегда активна на промежуточных слайдах
+      next.disabled = false;
+    }
+  }
+  updateNav();
+
+  // Slide 1: проверка количества
+  function checkCount() {
+    const s = parseInt(document.getElementById('count-ser').value);
+    const e = parseInt(document.getElementById('count-estar').value);
+    const fb = document.getElementById('fb1');
+    if (s === 5 && e === 5) {
+      fb.className = 'feedback ok';
+      fb.textContent = '¡Perfecto! 🎉 SER = 5, ESTAR = 5. ¡Muy bien!';
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = `Cuenta otra vez 😉 (tu respuesta: SER=${s||'?'}, ESTAR=${e||'?'})`;
+    }
+  }
+
+  // Slide 3: упражнение
+  function normalize(str) {
+    return str.trim().toLowerCase()
+      .replace(/á/g,'a').replace(/é/g,'e').replace(/í/g,'i')
+      .replace(/ó/g,'o').replace(/ú/g,'u');
+  }
+  function checkExercise() {
+    const rows = document.querySelectorAll('#exercise .ex-row');
+    let correct = 0;
+    rows.forEach(row => {
+      const answer = row.dataset.answer;
+      const input = row.querySelector('input');
+      const ans = row.querySelector('.answer');
+      const val = normalize(input.value);
+      row.classList.remove('correct','wrong');
+      if (val === normalize(answer)) {
+        row.classList.add('correct');
+        ans.textContent = '✓';
+        ans.style.color = '#1e7a6f';
+        correct++;
+      } else {
+        row.classList.add('wrong');
+        ans.textContent = '✗ → ' + answer;
+        ans.style.color = '#c0392b';
+      }
+    });
+    const fb = document.getElementById('fb3');
+    if (correct === rows.length) {
+      fb.className = 'feedback ok';
+      fb.textContent = `¡Fantástico! 🌟 Todas correctas (${correct}/${rows.length})`;
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = `Correctas: ${correct} de ${rows.length}. ¡Inténtalo otra vez!`;
+    }
+  }
+
+  // Slide 4: Drag and Drop
+  let draggedEl = null;
+  document.querySelectorAll('.word').forEach(w => {
+    w.addEventListener('dragstart', e => {
+      draggedEl = w;
+      w.classList.add('dragging');
+    });
+    w.addEventListener('dragend', () => {
+      w.classList.remove('dragging');
+    });
+    // Touch support
+    w.addEventListener('click', () => {
+      if (!w.classList.contains('placed')) {
+        const target = prompt('¿Dónde va? Escribe "ser" o "estar"');
+        if (target) {
+          const zone = document.querySelector(`.drop-zone[data-zone="${target.trim().toLowerCase()}"]`);
+          if (zone) {
+            zone.querySelector('.items').appendChild(w);
+            w.classList.add('placed');
+            w.setAttribute('draggable','false');
+            w.style.cursor = 'default';
+          }
+        }
+      }
+    });
+  });
+  document.querySelectorAll('.drop-zone').forEach(z => {
+    z.addEventListener('dragover', e => { e.preventDefault(); z.style.opacity = '0.8'; });
+    z.addEventListener('dragleave', () => { z.style.opacity = '1'; });
+    z.addEventListener('drop', e => {
+      e.preventDefault();
+      z.style.opacity = '1';
+      if (draggedEl) {
+        z.querySelector('.items').appendChild(draggedEl);
+        draggedEl.classList.add('placed');
+        draggedEl.setAttribute('draggable','false');
+        draggedEl.style.cursor = 'default';
+      }
+    });
+  });
+
+  function checkDnD() {
+    const fb = document.getElementById('fb4');
+    let correct = 0;
+    document.querySelectorAll('.drop-zone').forEach(z => {
+      const zone = z.dataset.zone;
+      z.querySelectorAll('.word').forEach(w => {
+        if (w.dataset.target === zone) correct++;
+      });
+    });
+    const bankLeft = document.querySelectorAll('#bank .word:not(.placed)').length;
+    if (bankLeft > 0) {
+      fb.className = 'feedback err';
+      fb.textContent = `¡Aún quedan ${bankLeft} palabra(s) en el banco!`;
+      return;
+    }
+    if (correct === 6) {
+      fb.className = 'feedback ok';
+      fb.textContent = '¡Excelente! 🏆 ¡Ya conoces el secreto de SER y ESTAR!';
+      // 🎉 Автоматический переход на финальный экран через 1.2 секунды
+      setTimeout(() => {
+        goToSlide(totalSlides - 1);
+      }, 1200);
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = `Correctas: ${correct} de 6. Revisa las categorías.`;
+    }
+  }
+
+  // Final screen: confetti
+  function launchConfetti() {
+    const container = document.getElementById('finalScreen');
+    const colors = ['#e63946', '#f1c40f', '#2a9d8f', '#e76f51', '#6c5ce7'];
+    for (let i = 0; i < 50; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + '%';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDelay = Math.random() * 2 + 's';
+      c.style.animationDuration = (2 + Math.random() * 2) + 's';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+      container.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+
+  function restartGame() {
+    // Reset all inputs and states
+    document.getElementById('count-ser').value = '';
+    document.getElementById('count-estar').value = '';
+    document.getElementById('fb1').className = 'feedback';
+    document.getElementById('fb3').className = 'feedback';
+    document.getElementById('fb4').className = 'feedback';
+    document.querySelectorAll('#exercise .ex-row').forEach(r => {
+      r.classList.remove('correct','wrong');
+      r.querySelector('input').value = '';
+      r.querySelector('.answer').textContent = '';
+    });
+    // Reset DnD
+    const bank = document.getElementById('bank');
+    document.querySelectorAll('.word').forEach(w => {
+      w.classList.remove('placed');
+      w.setAttribute('draggable','true');
+      w.style.cursor = 'grab';
+      bank.appendChild(w);
+    });
+    goToSlide(0);
+  }
+</script>
+</body>
+</html>
